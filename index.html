@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宜春 · 袁州 —— 手绘立体地图</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="grain" class="overlay"></div>
+<div id="vignette" class="overlay"></div>
+<div id="title" class="card"><h1>袁州<span class="seal">宜春</span></h1><div class="sub">手绘立体地图 · 漫步版</div><div id="visits">已探访 0 / 0</div></div>
+<div id="info" class="card hidden"><h2 id="info-name"></h2><p id="info-text"></p></div>
+<div id="help" class="card">W A S D / 方向键 走动 · Shift 奔跑 · 空格 跳 · 拖动鼠标 转视角 · 滚轮 拉远拉近</div>
+<div id="loading">正在铺开地图……</div>
+<script>
+window.onerror=function(m){document.getElementById('loading').classList.remove('done');document.getElementById('loading').textContent='出错了：'+m;};
+var CDN=['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','https://registry.npmmirror.com/three/0.149.0/files/build/three.min.js','https://unpkg.com/three@0.149.0/build/three.min.js'];
+var FILES=['world.js','landmarks.js','player.js','main.js'];
+function load(src,ok,fail){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=fail;document.body.appendChild(s);}
+function tryCdn(i){if(i>=CDN.length){document.getElementById('loading').textContent='Three.js 加载失败，请检查网络后刷新';return;}load(CDN[i],boot,function(){tryCdn(i+1);});}
+function boot(){(function next(i){if(i<FILES.length)load(FILES[i],function(){next(i+1);},function(){document.getElementById('loading').textContent='加载 '+FILES[i]+' 失败';});})(0);}
+tryCdn(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+:root{--ink:#3b2a1a;--paper:#f3e8cc;--red:#b23a2a;--font:'STKaiti','Kaiti SC','KaiTi','楷体',serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);font-family:var(--font);color:var(--ink);user-select:none;-webkit-user-select:none}
+#scene{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}
+#scene.drag{cursor:grabbing}
+.overlay{pointer-events:none;position:fixed;inset:0}
+#grain{mix-blend-mode:multiply;opacity:.45;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+#vignette{box-shadow:inset 0 0 180px 50px rgba(120,84,40,.42)}
+.card{position:fixed;background:#f7eed6;border:2px solid var(--ink);border-radius:6px;box-shadow:3px 4px 0 rgba(59,42,26,.25)}
+#title{left:20px;top:18px;padding:10px 18px 10px 16px;pointer-events:none}
+#title h1{margin:0;font-size:30px;letter-spacing:6px}
+.seal{display:inline-block;background:var(--red);color:#f7eed6;font-size:13px;padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:1px}
+#title .sub{font-size:14px;opacity:.75;margin-top:2px;letter-spacing:2px}
+#visits{margin-top:6px;font-size:15px}
+#info{left:50%;bottom:72px;transform:translateX(-50%);width:min(460px,90vw);padding:12px 18px;transition:opacity .3s,transform .3s}
+#info.hidden{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+#info h2{margin:0 0 6px;font-size:22px;letter-spacing:3px}
+#info p{margin:0;font-size:16px;line-height:1.6}
+#help{left:20px;bottom:18px;padding:8px 14px;font-size:14px;pointer-events:none}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;letter-spacing:4px;background:var(--paper);transition:opacity .6s}
+#loading.done{opacity:0;pointer-events:none}
