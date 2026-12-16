@@ -2,6 +2,8 @@
 
 一个用 Three.js 做的网页 3D 交互场景，立体手绘地图风格，第三人称漫步，带你逛江西宜春袁州区。
 
+**👉 在线体验：<https://yukuiii.github.io/Yichun-guide/>**（建议用电脑浏览器打开）
+
 ## 运行
 
 直接用浏览器打开 `index.html` 即可（需联网加载 Three.js）。
